@@ -22,6 +22,8 @@ CODEX_HOME path: ~/.codex
 Shadow home path: empty
 ```
 
+On Windows PowerShell, the equivalent default location is `$HOME\.codex`.
+
 Log in with Codex normally:
 
 ```bash
@@ -72,6 +74,15 @@ mkdir -p ~/.codex_p
 CODEX_HOME=~/.codex_p codex login
 ```
 
+On Windows PowerShell, log in to the second account with a one-command environment override:
+
+```powershell
+$env:CODEX_HOME = Join-Path $HOME ".codex_personal"
+New-Item -ItemType Directory -Force $env:CODEX_HOME | Out-Null
+codex login
+Remove-Item Env:CODEX_HOME
+```
+
 In T3 Code Settings, add another Codex provider:
 
 ```text
@@ -82,6 +93,13 @@ Shadow home path: ~/.codex_p
 
 The important part is that both providers use the same `CODEX_HOME path`, but only the second one
 has a `Shadow home path`.
+
+For two accounts, the resulting provider list is:
+
+```text
+Codex Work      CODEX_HOME path: ~/.codex, Shadow home path: empty
+Codex Personal  CODEX_HOME path: ~/.codex, Shadow home path: ~/.codex_personal
+```
 
 ## Which Account Am I Using?
 

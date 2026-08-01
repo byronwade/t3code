@@ -34,6 +34,8 @@ When you set this field, T3 Code points Claude Code at that directory with the
 `CLAUDE_CONFIG_DIR` environment variable. It does not change `HOME`, so your system keychain and
 the rest of your environment stay as they are.
 
+On Windows, the default Claude config directory is normally `$HOME\.claude`.
+
 ## I Want Work And Personal Claude Accounts
 
 Use a different Claude config directory for each account.
@@ -70,6 +72,15 @@ mkdir -p ~/.claude_personal_home
 CLAUDE_CONFIG_DIR=~/.claude_personal_home claude auth login
 ```
 
+On Windows PowerShell, use:
+
+```powershell
+$env:CLAUDE_CONFIG_DIR = Join-Path $HOME ".claude_personal_home"
+New-Item -ItemType Directory -Force $env:CLAUDE_CONFIG_DIR | Out-Null
+claude auth login
+Remove-Item Env:CLAUDE_CONFIG_DIR
+```
+
 Use `CLAUDE_CONFIG_DIR`, not `HOME`. Setting `HOME` writes the login to
 `~/.claude_personal_home/.claude`, which is not where T3 Code looks.
 
@@ -83,6 +94,13 @@ CLAUDE_CONFIG_DIR path: ~/.claude_personal_home
 
 Use the email shown in Settings to confirm each provider is using the intended account. Emails are
 blurred by default; click the blurred email to reveal it.
+
+For two accounts, the resulting provider list is:
+
+```text
+Claude Work      CLAUDE_CONFIG_DIR path: empty
+Claude Personal  CLAUDE_CONFIG_DIR path: ~/.claude_personal_home
+```
 
 ## Can I Switch Claude Accounts In An Existing Thread?
 
